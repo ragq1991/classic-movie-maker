@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classic Movie Maker</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-film" viewBox="0 0 16 16"><rect x="1" y="3" width="14" height="10" fill="#222" stroke="#000"/><g fill="#fff"><rect x="2" y="4" width="2" height="2"/><rect x="2" y="7" width="2" height="2"/><rect x="2" y="10" width="2" height="2"/><rect x="12" y="4" width="2" height="2"/><rect x="12" y="7" width="2" height="2"/><rect x="12" y="10" width="2" height="2"/></g><rect x="5" y="4" width="6" height="8" fill="#4d8cf0"/></symbol>
+  <symbol id="i-new" viewBox="0 0 16 16"><path d="M3 1h7l3 3v11H3z" fill="#fff" stroke="#4a4a4a"/><path d="M10 1v3h3" fill="none" stroke="#4a4a4a"/></symbol>
+  <symbol id="i-open" viewBox="0 0 16 16"><path d="M1 4h5l1 1h8v9H1z" fill="#f5d36b" stroke="#8a6d00"/></symbol>
+  <symbol id="i-save" viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="12" fill="#3a6fd8" stroke="#1d3f8f"/><rect x="4" y="2" width="8" height="5" fill="#fff"/><rect x="5" y="9" width="6" height="5" fill="#cfd8ee"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 16 16"><path d="M6 3L2 7l4 4V8c4 0 6 1 8 5 0-5-3-8-8-8z" fill="#3aa03a" stroke="#145214"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 16 16"><path d="M10 3l4 4-4 4V8c-4 0-6 1-8 5 0-5 3-8 8-8z" fill="#3aa03a" stroke="#145214"/></symbol>
+  <symbol id="i-import" viewBox="0 0 16 16"><path d="M8 1v8M4 6l4 4 4-4" stroke="#1d5fd8" stroke-width="2" fill="none"/><path d="M2 12h12v3H2z" fill="#9aa7c4" stroke="#556"/></symbol>
+  <symbol id="i-story" viewBox="0 0 16 16"><g fill="#cfe0ff" stroke="#1d3f8f"><rect x="1" y="3" width="6" height="5"/><rect x="9" y="3" width="6" height="5"/><rect x="1" y="10" width="6" height="5"/><rect x="9" y="10" width="6" height="5"/></g></symbol>
+  <symbol id="i-time" viewBox="0 0 16 16"><g fill="#cfe0ff" stroke="#1d3f8f"><rect x="1" y="2" width="14" height="3"/><rect x="1" y="7" width="9" height="3"/><rect x="4" y="12" width="11" height="3"/></g></symbol>
+  <symbol id="i-tasks" viewBox="0 0 16 16"><g fill="#3a6fd8"><rect x="2" y="3" width="3" height="3"/><rect x="2" y="9" width="3" height="3"/></g><path d="M7 4.5h7M7 10.5h7" stroke="#556"/></symbol>
+  <symbol id="i-split" viewBox="0 0 16 16"><path d="M8 1v14" stroke="#c00" stroke-width="2" stroke-dasharray="2 1"/><path d="M5 5L2 8l3 3M11 5l3 3-3 3" fill="none" stroke="#1d3f8f" stroke-width="1.5"/></symbol>
+  <symbol id="i-img" viewBox="0 0 16 16"><rect x="1" y="2" width="14" height="12" fill="#e8f1ff" stroke="#1d3f8f"/><path d="M2 13l4-5 3 3 2-2 3 4z" fill="#3aa03a"/><circle cx="11" cy="6" r="1.5" fill="#f5b800"/></symbol>
+  <symbol id="i-audio" viewBox="0 0 16 16"><path d="M6 3l8-1v9" fill="none" stroke="#1d3f8f" stroke-width="1.5"/><path d="M6 3v9" stroke="#1d3f8f" stroke-width="1.5"/><ellipse cx="4.5" cy="12" rx="2.5" ry="2" fill="#3a6fd8"/><ellipse cx="12.5" cy="11" rx="2.5" ry="2" fill="#3a6fd8"/></symbol>
+  <symbol id="i-vol" viewBox="0 0 16 16"><path d="M2 6h3l4-3v10l-4-3H2z" fill="#444"/><path d="M11 5.5q2 2.5 0 5M12.5 3.5q3.5 4.5 0 9" fill="none" stroke="#444" stroke-width="1.3"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 16 16"><path d="M2 6h3l4-3v10l-4-3H2z" fill="#444"/><path d="M11 5l4 6M15 5l-4 6" stroke="#c00" stroke-width="1.5"/></symbol>
+  <symbol id="i-full" viewBox="0 0 16 16"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="#1d3f8f" stroke-width="1.800"/></symbol>
+</svg>
+
+<div id="app">
+  <div id="titlebar" data-tauri-drag-region>
+    <img class="ico" src="icon.png" alt="" draggable="false" data-tauri-drag-region>
+    <span id="title" data-tauri-drag-region>Classic Movie Maker</span>
+    <div class="wbtns">
+      <button id="wmin" class="wbtn" title="Свернуть" aria-label="Свернуть">&#8211;</button>
+      <button id="wmax" class="wbtn" title="Развернуть" aria-label="Развернуть">&#9633;</button>
+      <button id="wclose" class="wbtn close" title="Закрыть" aria-label="Закрыть">&#10005;</button>
+    </div>
+  </div>
+
+  <div id="menubar" role="menubar"></div>
+
+  <div id="toolbar" role="toolbar">
+    <button class="tb" data-act="new"><svg><use href="#i-new"/></svg><span>Создать</span></button>
+    <button class="tb" data-act="open"><svg><use href="#i-open"/></svg><span>Открыть</span></button>
+    <button class="tb" data-act="save"><svg><use href="#i-save"/></svg><span>Сохранить</span></button>
+    <i class="tsep"></i>
+    <button class="tb" data-act="undo" disabled><svg><use href="#i-undo"/></svg><span>Отменить</span></button>
+    <button class="tb" data-act="redo" disabled><svg><use href="#i-redo"/></svg><span>Повторить</span></button>
+    <button class="tb" data-act="split"><svg><use href="#i-split"/></svg><span>Разделить</span></button>
+    <i class="tsep"></i>
+    <button class="tb" data-act="import"><svg><use href="#i-import"/></svg><span>Импорт</span></button>
+    <i class="tsep"></i>
+    <button class="tb" data-act="tasks"><svg><use href="#i-tasks"/></svg><span>Задачи</span></button>
+    <button class="tb" data-act="collections"><svg><use href="#i-open"/></svg><span>Коллекции</span></button>
+  </div>
+
+  <div id="main">
+    <aside id="left">
+      <div id="tasks"></div>
+      <div id="colls">
+        <div class="pane-h">Коллекции</div>
+        <div class="tree" id="tree"></div>
+      </div>
+    </aside>
+    <div class="split v" data-split="left" role="separator" aria-orientation="vertical"></div>
+    <section id="center">
+      <div class="pane-h" id="center-h"></div>
+      <div id="cbar">
+        <input id="search" type="search" placeholder="Поиск файлов" aria-label="Поиск файлов">
+        <label>Сортировка:
+          <select id="sort" aria-label="Сортировка">
+            <option value="name">По имени</option><option value="kind">По типу</option>
+            <option value="duration">По длительности</option><option value="added">По порядку добавления</option>
+          </select>
+        </label>
+      </div>
+      <div id="center-body" tabindex="0"></div>
+    </section>
+    <div class="split v" data-split="right" id="split-right" role="separator" aria-orientation="vertical"></div>
+    <aside id="right">
+      <div class="pane-h" id="prev-h">Просмотр: монтаж</div>
+      <div id="screen-wrap"><div id="screen"></div></div>
+      <input id="seek" type="range" min="0" max="1000" value="0" disabled aria-label="Положение">
+      <div id="pctl">
+        <button class="pb" id="p-cprev" title="К предыдущему клипу">&#9664;&#9664;</button>
+        <button class="pb" id="p-play" title="Воспроизвести (Пробел)">&#9654;</button>
+        <button class="pb" id="p-stop" title="Стоп">&#9632;</button>
+        <button class="pb" id="p-fprev" title="Кадр назад (,)">|&#9664;</button>
+        <button class="pb" id="p-fnext" title="Кадр вперёд (.)">&#9654;|</button>
+        <button class="pb" id="p-cnext" title="К следующему клипу">&#9654;&#9654;</button>
+        <button class="pb" id="p-mute" title="Выключить звук"><svg><use href="#i-vol"/></svg></button>
+        <input id="vol" type="range" min="0" max="100" value="100" aria-label="Громкость">
+        <button class="pb" id="p-full" title="Во весь экран (Alt+Enter)"><svg><use href="#i-full"/></svg></button>
+      </div>
+      <div id="ptime">0:00:00.00 / 0:00:00.00</div>
+    </aside>
+  </div>
+
+  <div class="split h" data-split="bottom" role="separator" aria-orientation="horizontal"></div>
+  <section id="bottom">
+    <div id="bbar">
+      <button class="seg" id="seg-story"><svg><use href="#i-story"/></svg>Раскадровка</button>
+      <button class="seg" id="seg-time"><svg><use href="#i-time"/></svg>Временная шкала</button>
+      <span class="zoom" id="zoom-box">Масштаб:
+        <button class="zb" id="zout" aria-label="Уменьшить">&#8722;</button>
+        <input id="zoom" type="range" min="4" max="200" step="1" aria-label="Масштаб">
+        <button class="zb" id="zin" aria-label="Увеличить">+</button>
+      </span>
+    </div>
+    <div id="storyboard"><p class="empty">Раскадровка пуста.</p></div>
+    <div id="timeline"><div id="tl-inner"></div></div>
+  </section>
+
+  <div id="statusbar"><span id="st-msg">Готово</span><span id="st-fmt"></span></div>
+</div>
+<div id="overlay" hidden></div>
+<script src="media.js"></script>
+<script src="edit.js"></script>
+<script src="fx.js"></script>
+<script src="audio.js"></script>
+<script src="fxui.js"></script>
+<script src="exportcmd.js"></script>
+<script src="export.js"></script>
+<script src="player.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

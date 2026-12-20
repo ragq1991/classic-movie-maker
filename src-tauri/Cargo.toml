@@ -1,0 +1,16 @@
+[package]
+name = "classic-movie-maker"
+version = "1.0.0"
+edition = "2021"
+license-file = "../LICENSE"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["protocol-asset"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+mm-core = { path = "../crates/mm-core" }
+mm-media = { path = "../crates/mm-media" }
+tauri-plugin-dialog = "2"
